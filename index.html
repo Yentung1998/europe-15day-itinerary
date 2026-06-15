@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>欧洲 15 天 · 意/瑞/柏林/波兰/哥本哈根 · 完整行程手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8f6f2;--surface:#fff;--ink:#1c1917;--muted:#57534e;--faint:#a8a29e;
+  --accent:#0f4c5c;--accent2:#1b6b7a;--accent-soft:#e8f4f6;
+  --gold:#b45309;--gold-soft:#fef3c7;
+  --green:#166534;--green-soft:#dcfce7;
+  --border:#e7e5e4;--sidebar:260px;
+  --radius:12px;--shadow:0 1px 3px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent2)}
+.layout{display:flex;min-height:100vh}
+/* sidebar */
+.sidebar{width:var(--sidebar);flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--ink);color:#fafaf9;padding:28px 20px;display:flex;flex-direction:column;gap:20px}
+.sidebar .brand{font-family:"Instrument Serif",Georgia,serif;font-size:22px;line-height:1.25;color:#fff}
+.sidebar .brand span{display:block;font-family:"DM Sans",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:6px;font-weight:500}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{color:#d6d3d1;font-size:13px;padding:8px 12px;border-radius:8px;border:none;transition:all .15s}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,.08);color:#fff;border:none}
+.route-dots{display:flex;flex-direction:column;gap:0;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.route-dots .dot-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--faint);padding:3px 0}
+.route-dots .dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);flex-shrink:0}
+/* main */
+.main{flex:1;min-width:0;padding:40px 48px 80px;max-width:960px}
+.hero{margin-bottom:40px}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-size:42px;font-weight:400;line-height:1.15;margin-bottom:8px}
+.hero .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:16px;max-width:640px}
+section{margin-bottom:48px;scroll-margin-top:24px}
+section>h2{font-family:"Instrument Serif",Georgia,serif;font-size:28px;font-weight:400;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+section>h3{font-size:16px;font-weight:600;margin:20px 0 10px;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .v{font-size:20px;font-weight:700}
+.stat .v.accent{color:var(--accent)}
+.stat .v.green{color:var(--green)}
+.stat .v.gold{color:var(--gold)}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.note{background:var(--accent-soft);border-radius:var(--radius);padding:14px 18px;font-size:14px;color:var(--muted);margin:12px 0}
+.note b{color:var(--ink)}
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card .hd{padding:10px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.card .bd{padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.pill.neutral{background:#f5f5f4;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#fafaf9;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+tr.t-info td{background:var(--accent-soft)}
+tr.t-green td{background:var(--green-soft)}
+tr.t-gold td{background:var(--gold-soft)}
+.map-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.map-box svg{display:block;width:100%;max-height:420px}
+.guide-card{margin-bottom:20px}
+.guide-card .summary{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:14px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;margin-bottom:14px}
+.guide-grid .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:2px}
+.guide-grid .val{font-size:13px;color:var(--muted)}
+.links-list{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--border)}
+.link-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.link-row .src{font-size:10px;background:#f5f5f4;color:var(--muted);padding:2px 8px;border-radius:999px}
+.footer{text-align:center;color:var(--faint);font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--border)}
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative}
+  .main{padding:24px 20px}
+  .stats,.card-grid,.guide-grid{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">欧洲 15 天<span>罗马进 · 哥本哈根出 · 7/14–7/28</span></div>
+  <nav class="nav">
+    <a href="#overview">总览</a>
+    <a href="#dates">出行日期</a>
+    <a href="#countries">国家分析</a>
+    <a href="#route">线路与地图</a>
+    <a href="#daily">每日行程 + 住宿</a>
+    <a href="#tickets">机票 + 火车票</a>
+    <a href="#bestdeal">比价 · 最优解</a>
+    <a href="#guides">攻略参考</a>
+    <a href="#budget">预算</a>
+  </nav>
+  <div class="route-dots">
+    <div class="dot-row"><span class="dot"></span>罗马</div>
+    <div class="dot-row"><span class="dot"></span>佛罗伦萨</div>
+    <div class="dot-row"><span class="dot"></span>威尼斯</div>
+    <div class="dot-row"><span class="dot"></span>卢塞恩</div>
+    <div class="dot-row"><span class="dot"></span>因特拉肯</div>
+    <div class="dot-row"><span class="dot"></span>柏林</div>
+    <div class="dot-row"><span class="dot"></span>克拉科夫</div>
+    <div class="dot-row"><span class="dot"></span>华沙</div>
+    <div class="dot-row"><span class="dot"></span>哥本哈根</div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="hero" id="overview">
+  <span class="tag">意 · 瑞 · 德 · 波 · 丹 · 5 国 9 城</span>
+  <h1>欧洲 15 天完整行程手册</h1>
+  <p>西欧精华 + 东欧社会主义遗产的单向线路：南段高铁，北段短途直飞 + 波兰高铁。人均中端预算约 ¥2.9 万。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="v">15 天</div><div class="l">总行程</div></div>
+  <div class="stat"><div class="v accent">5 国</div><div class="l">意·瑞·德·波·丹</div></div>
+  <div class="stat"><div class="v">9 城</div><div class="l">停留城市</div></div>
+  <div class="stat"><div class="v green">≈¥2.9万</div><div class="l">人均预算</div></div>
+  <div class="stat"><div class="v gold">7/14–28</div><div class="l">推荐日期</div></div>
+</div>
+
+<div class="note"><b>线路概要：</b>意 5 · 瑞 3（含完整少女峰日）· 柏林 2 · 波兰 3（克拉科夫+华沙）· 哥本哈根收尾。东欧社会主义主线：柏林冷战现场 → 克拉科夫诺瓦胡塔/奥斯维辛 → 华沙文化科学宫。<br/><br/>
+<a href="https://www.google.com/maps/dir/Rome,+Italy/Florence,+Italy/Venice,+Italy/Lucerne,+Switzerland/Interlaken,+Switzerland/Berlin,+Germany/Krakow,+Poland/Warsaw,+Poland/Copenhagen,+Denmark">谷歌地图整条线路 →</a></div>
+
+<!-- 出行日期 -->
+<section id="dates">
+<h2>出行日期 · 7/14（周二）– 7/28（周二）</h2>
+<div class="stats" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat"><div class="v accent">7/14</div><div class="l">出发飞罗马</div></div>
+  <div class="stat"><div class="v accent">7/28</div><div class="l">哥本哈根返程</div></div>
+  <div class="stat"><div class="v">15 天</div><div class="l">总行程</div></div>
+  <div class="stat"><div class="v green">约 1 月</div><div class="l">提前期·抢早鸟</div></div>
+</div>
+<p style="color:var(--muted);margin:12px 0;font-size:14px"><b>为何 7 月：</b>避开 8 月最贵高峰；佛罗伦萨高铁施工 7/5–10、7/26–30，本方案佛段 7/16–17 安全；周二去返更便宜。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>日期</th><th>星期</th><th>城市</th><th>关键</th><th>票务</th></tr></thead>
+<tbody>
+<tr class="t-gold"><td>7/14</td><td>周二</td><td>罗马</td><td>抵达 FCO</td><td>国际航班</td></tr>
+<tr><td>7/15</td><td>周三</td><td>罗马</td><td>古迹+梵蒂冈</td><td>—</td></tr>
+<tr class="t-green"><td>7/16</td><td>周四</td><td>佛罗伦萨</td><td>高铁罗马→佛</td><td>避开施工</td></tr>
+<tr class="t-green"><td>7/17</td><td>周五</td><td>威尼斯</td><td>高铁佛→威尼斯</td><td>避开施工</td></tr>
+<tr><td>7/18</td><td>周六</td><td>威尼斯</td><td>Burano/Murano</td><td>—</td></tr>
+<tr class="t-info"><td>7/19</td><td>周日</td><td>卢塞恩</td><td>高铁威尼斯→卢塞恩</td><td>早订</td></tr>
+<tr class="t-info"><td>7/20</td><td>周一</td><td>因特拉肯</td><td>黄金山口线</td><td>免预订</td></tr>
+<tr class="t-gold"><td>7/21</td><td>周二</td><td>因特拉肯</td><td>少女峰登顶</td><td>+CHF10 预订</td></tr>
+<tr class="t-info"><td>7/22</td><td>周三</td><td>柏林</td><td>苏黎世→柏林直飞</td><td>廉航早订</td></tr>
+<tr><td>7/23</td><td>周四</td><td>柏林</td><td>冷战主线</td><td>—</td></tr>
+<tr class="t-info"><td>7/24</td><td>周五</td><td>克拉科夫</td><td>柏林→克拉科夫</td><td>廉航/火车</td></tr>
+<tr class="t-gold"><td>7/25</td><td>周六</td><td>克拉科夫</td><td>奥斯维辛</td><td>官网预约</td></tr>
+<tr class="t-gold"><td>7/26</td><td>周日</td><td>华沙</td><td>诺瓦胡塔→华沙高铁</td><td>6/26 抢 49 PLN</td></tr>
+<tr class="t-info"><td>7/27</td><td>周一</td><td>哥本哈根</td><td>华沙→哥本哈根直飞</td><td>廉航早订</td></tr>
+<tr class="t-gold"><td>7/28</td><td>周二</td><td>哥本哈根</td><td>CPH 返程</td><td>国际航班</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 国家 -->
+<section id="countries">
+<h2>国家分析</h2>
+<div class="card-grid">
+  <div class="card"><div class="hd"><span>意大利</span><span class="pill green">纳入</span></div><div class="bd">古罗马+文艺复兴+水城。罗马·佛罗伦萨·威尼斯。高铁网最密，线路起点。</div></div>
+  <div class="card"><div class="hd"><span>瑞士</span><span class="pill green">纳入</span></div><div class="bd">纯阿尔卑斯自然。卢塞恩·因特拉肯。3 天含完整少女峰日。物价很高。</div></div>
+  <div class="card"><div class="hd"><span>德国柏林</span><span class="pill green">纳入</span></div><div class="bd">冷战分裂现场+博物馆岛。西边画廊、斯塔西、DDR 博物馆。物价中等。</div></div>
+  <div class="card"><div class="hd"><span>波兰</span><span class="pill green">纳入</span></div><div class="bd">社会主义遗产+历史伤痕。克拉科夫·华沙。诺瓦胡塔、奥斯维辛、文化科学宫。物价最低。</div></div>
+  <div class="card"><div class="hd"><span>丹麦</span><span class="pill green">纳入</span></div><div class="bd">北欧设计+港湾彩屋。哥本哈根终点，CPH 直飞回国。物价很高。</div></div>
+  <div class="card"><div class="hd"><span>俄罗斯</span><span class="pill info">单独成行</span></div><div class="bd">莫斯科·圣彼得堡。从中国直飞+电子签更省事；欧盟↔俄航班停飞。</div></div>
+</div>
+</section>
+
+<!-- 地图 -->
+<section id="route">
+<h2>线路与地图</h2>
+<div class="map-box">
+<svg viewBox="0 0 580 580" aria-label="路线示意图">
+<g fill="#a8a29e" font-size="20" font-weight="600" opacity=".45" text-anchor="middle" font-family="DM Sans,sans-serif">
+<text x="340" y="490">意大利</text><text x="240" y="400">瑞士</text><text x="300" y="135">德国</text><text x="500" y="300">波兰</text><text x="300" y="40">丹麦</text>
+</g>
+<polyline points="304,530 270,467 299,410 190,356 178,368 328,171 504,254 533,181 305,65" fill="none" stroke="#0f4c5c" stroke-width="2.5" stroke-linejoin="round"/>
+<g font-size="14" font-weight="600" fill="#1c1917" font-family="DM Sans,sans-serif">
+<g><circle cx="304" cy="530" r="7" fill="#0f4c5c"/><text x="314" y="534">1.罗马</text></g>
+<g><circle cx="270" cy="467" r="7" fill="#0f4c5c"/><text x="280" y="471">2.佛罗伦萨</text></g>
+<g><circle cx="299" cy="410" r="7" fill="#0f4c5c"/><text x="309" y="414">3.威尼斯</text></g>
+<g><circle cx="190" cy="356" r="7" fill="#0f4c5c"/><text x="200" y="350">4.卢塞恩</text></g>
+<g><circle cx="178" cy="368" r="7" fill="#0f4c5c"/><text x="114" y="384">5.因特拉肯</text></g>
+<g><circle cx="328" cy="171" r="7" fill="#0f4c5c"/><text x="338" y="175">6.柏林</text></g>
+<g><circle cx="504" cy="254" r="7" fill="#0f4c5c"/><text x="414" y="258">7.克拉科夫</text></g>
+<g><circle cx="533" cy="181" r="7" fill="#0f4c5c"/><text x="467" y="185">8.华沙</text></g>
+<g><circle cx="305" cy="65" r="7" fill="#0f4c5c"/><text x="315" y="69">9.哥本哈根</text></g>
+</g>
+</svg>
+</div>
+<div class="card-grid" style="margin-top:14px">
+  <div class="card"><div class="hd"><span>意大利 5天</span><span class="pill info">Day 1–5</span></div></div>
+  <div class="card"><div class="hd"><span>瑞士 3天</span><span class="pill green">Day 6–8</span></div></div>
+  <div class="card"><div class="hd"><span>柏林 2天</span><span class="pill info">Day 9–11</span></div></div>
+  <div class="card"><div class="hd"><span>波兰 3天</span><span class="pill green">Day 11–14</span></div></div>
+  <div class="card"><div class="hd"><span>哥本哈根 1.5天</span><span class="pill info">Day 14–15</span></div></div>
+</div>
+</section>
+
+<!-- 每日 -->
+<section id="daily">
+<h2>每日行程 + 住宿</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>日程</th><th>城市</th><th>交通</th><th>当日要点</th><th>住宿</th></tr></thead>
+<tbody>
+<tr><td><b>Day 1</b></td><td>罗马</td><td><span class="pill gold">国际航班</span></td><td>傍晚抵达 FCO，特拉斯提弗列晚餐</td><td>罗马</td></tr>
+<tr><td><b>Day 2</b></td><td>罗马</td><td><span class="pill neutral">市内</span></td><td>斗兽场+古罗马广场+万神殿</td><td>罗马</td></tr>
+<tr><td><b>Day 3</b></td><td>佛罗伦萨</td><td><span class="pill info">高铁</span></td><td>上午梵蒂冈；午后高铁佛罗伦萨</td><td>佛罗伦萨</td></tr>
+<tr><td><b>Day 4</b></td><td>威尼斯</td><td><span class="pill info">高铁</span></td><td>上午乌菲兹/大卫；午后高铁威尼斯</td><td>威尼斯</td></tr>
+<tr><td><b>Day 5</b></td><td>威尼斯</td><td><span class="pill neutral">游船</span></td><td>圣马可+Burano/Murano</td><td>威尼斯</td></tr>
+<tr><td><b>Day 6</b></td><td>卢塞恩</td><td><span class="pill info">高铁</span></td><td>穿圣哥达隧道入瑞士；卡贝尔桥</td><td>卢塞恩</td></tr>
+<tr><td><b>Day 7</b></td><td>因特拉肯</td><td><span class="pill green">景观火车</span></td><td>黄金山口线；First 悬崖步道</td><td>因特拉肯</td></tr>
+<tr><td><b>Day 8</b></td><td>因特拉肯</td><td><span class="pill neutral">登山铁路</span></td><td>少女峰 Jungfraujoch 整天</td><td>因特拉肯</td></tr>
+<tr><td><b>Day 9</b></td><td>柏林</td><td><span class="pill gold">内陆航班</span></td><td>苏黎世→柏林直飞；菩提树下大街</td><td>柏林</td></tr>
+<tr><td><b>Day 10</b></td><td>柏林</td><td><span class="pill neutral">市内</span></td><td>东边画廊、斯塔西、DDR、博物馆岛</td><td>柏林</td></tr>
+<tr><td><b>Day 11</b></td><td>克拉科夫</td><td><span class="pill gold">内陆航班</span></td><td>直飞克拉科夫；老城+卡齐米日</td><td>克拉科夫</td></tr>
+<tr><td><b>Day 12</b></td><td>克拉科夫</td><td><span class="pill neutral">近郊</span></td><td>奥斯维辛–比克瑙整天</td><td>克拉科夫</td></tr>
+<tr><td><b>Day 13</b></td><td>华沙</td><td><span class="pill info">高铁</span></td><td>上午诺瓦胡塔；午后 Pendolino 至华沙</td><td>华沙</td></tr>
+<tr><td><b>Day 14</b></td><td>哥本哈根</td><td><span class="pill gold">内陆航班</span></td><td>华沙起义博物馆；直飞哥本哈根；新港</td><td>哥本哈根</td></tr>
+<tr><td><b>Day 15</b></td><td>哥本哈根</td><td><span class="pill gold">国际航班</span></td><td>罗森堡宫、Strøget；CPH 返程</td><td>—</td></tr>
+</tbody></table></div>
+<h3>住宿推荐</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>城市</th><th>推荐区域</th><th>理由</th><th style="text-align:right">参考价/晚</th></tr></thead>
+<tbody>
+<tr><td>罗马</td><td>特米尼/纳沃纳</td><td>步行老城核心</td><td style="text-align:right">¥600–1,000</td></tr>
+<tr><td>佛罗伦萨</td><td>大教堂-SMN 之间</td><td>全城步行</td><td style="text-align:right">¥700–1,100</td></tr>
+<tr><td>威尼斯</td><td>主岛/Mestre</td><td>体验 vs 省钱</td><td style="text-align:right">¥500–1,800</td></tr>
+<tr><td>卢塞恩</td><td>卡贝尔桥/火车站</td><td>临湖步行</td><td style="text-align:right">¥900–1,400</td></tr>
+<tr><td>因特拉肯</td><td>Ost 站/格林德瓦</td><td>登山起点</td><td style="text-align:right">¥900–1,500</td></tr>
+<tr><td>柏林</td><td>Mitte/中央站</td><td>步行博物馆岛</td><td style="text-align:right">¥600–1,000</td></tr>
+<tr><td>克拉科夫</td><td>老城/卡齐米日</td><td>步行+夜生活</td><td style="text-align:right">¥350–700</td></tr>
+<tr><td>华沙</td><td>市中心/老城</td><td>近车站机场</td><td style="text-align:right">¥350–700</td></tr>
+<tr><td>哥本哈根</td><td>新港/Vesterbro</td><td>地铁直达机场</td><td style="text-align:right">¥800–1,300</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 机票 -->
+<section id="tickets">
+<h2>机票 + 火车票</h2>
+<h3>国际机票（开口程 罗马进/哥本哈根出）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>航段</th><th>航司</th><th>参考价</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>去程 北京/上海→罗马</td><td>国航/海航/阿联酋</td><td>¥2,700–3,800</td><td>1 停更省</td></tr>
+<tr><td>回程 哥本哈根→北京/上海</td><td>国航/东航/SAS</td><td>¥3,000–4,100</td><td>国航直飞约 9h</td></tr>
+<tr><td>开口程合计</td><td>—</td><td>¥5,500–7,500</td><td>比同城往返省时</td></tr>
+</tbody></table></div>
+<h3>欧洲内陆直飞 ×3</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>航段</th><th>航司</th><th>参考价</th></tr></thead>
+<tbody>
+<tr><td>苏黎世→柏林</td><td>easyJet/SWISS</td><td>€65–160 ≈ ¥510–1,250</td></tr>
+<tr><td>柏林→克拉科夫</td><td>easyJet/LOT</td><td>€41–130 ≈ ¥320–1,000</td></tr>
+<tr><td>华沙→哥本哈根</td><td>Wizz Air/LOT</td><td>€20–90 ≈ ¥160–700</td></tr>
+</tbody></table></div>
+<h3>高铁/火车</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>区段</th><th>工具</th><th>提前价</th><th>约合¥</th></tr></thead>
+<tbody>
+<tr><td>罗马→佛罗伦萨</td><td>Italo/Frecciarossa</td><td>€19–29</td><td>¥150–230</td></tr>
+<tr><td>佛罗伦萨→威尼斯</td><td>Frecciarossa</td><td>€19–35</td><td>¥150–280</td></tr>
+<tr><td>威尼斯→卢塞恩</td><td>EC 经米兰</td><td>€55–75</td><td>¥430–590</td></tr>
+<tr><td>卢塞恩→因特拉肯</td><td>黄金山口线</td><td>CHF 34</td><td>¥290</td></tr>
+<tr><td>克拉科夫→华沙</td><td>Pendolino</td><td>49 PLN 起</td><td>¥95 起</td></tr>
+<tr class="t-info"><td>少女峰往返</td><td>齿轨铁路</td><td>CHF 235</td><td>¥1,900</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 最优解 -->
+<section id="bestdeal">
+<h2>比价 · 最优解（人均）</h2>
+<div class="stats" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat"><div class="v gold">≈¥6,000</div><div class="l">国际（1停）</div></div>
+  <div class="stat"><div class="v accent">≈¥1,400</div><div class="l">内陆直飞×3</div></div>
+  <div class="stat"><div class="v">≈¥1,200</div><div class="l">火车×5</div></div>
+  <div class="stat"><div class="v green">≈¥8,600</div><div class="l">交通合计</div></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>区段</th><th>最优渠道</th><th>参考价</th><th>要点</th></tr></thead>
+<tbody>
+<tr class="t-gold"><td>国际去/回</td><td>Skyscanner → 航司官网/携程</td><td>¥6,000</td><td>开口程或多城市；1停省¥1,000+</td></tr>
+<tr class="t-info"><td>内陆直飞×3</td><td>easyJet/Wizz/LOT 官网</td><td>¥1,400</td><td>别走 OTA；只带随身</td></tr>
+<tr><td>意大利高铁</td><td>Italo官网/Trainline</td><td>¥300</td><td>提前30–60天；Italo €9.9起</td></tr>
+<tr><td>瑞士/波兰</td><td>SBB/PKP 官网</td><td>¥400</td><td>6/26 抢华沙票 49 PLN</td></tr>
+<tr><td>通票</td><td>不买 Eurail/Swiss Pass</td><td>—</td><td>意高铁+€13订位费，点对点更省</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 攻略参考 -->
+<section id="guides">
+<h2>攻略参考 · 精选链接</h2>
+<p style="color:var(--muted);font-size:14px;margin-bottom:20px">来源：Lonely Planet、Rick Steves、官方旅游局、深度旅行博客、纪念馆官网。按城市归纳街区、历史、建筑、艺术、社会、自然、美食、住宿。</p>
+
+<div id="guide-rome" class="card guide-card">
+<div class="hd"><span>罗马</span><span class="pill info">Day 1–2</span></div>
+<div class="bd">
+<div class="summary">古罗马帝国首都 + 巴洛克城市肌理；按步行半径选住宿与餐饮。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Centro Storico（万神殿/纳沃纳）首访首选；Trastevere 夜生活；Monti 近斗兽场；Prati 近梵蒂冈；Testaccio 美食心脏。</div></div>
+<div><div class="lbl">历史</div><div class="val">公元前753建城 → 帝国中心 → 文艺复兴教皇城；斗兽场、古罗马广场、帕拉蒂尼山。</div></div>
+<div><div class="lbl">建筑</div><div class="val">万神殿穹顶、斗兽场拱券、巴洛克喷泉、圣彼得穹顶。</div></div>
+<div><div class="lbl">艺术</div><div class="val">梵蒂冈博物馆（西斯廷）、博尔盖塞、卡拉瓦乔教堂。</div></div>
+<div><div class="lbl">社会</div><div class="val">Trastevere working-class 社区；Testaccio 市井；San Lorenzo 街头艺术。</div></div>
+<div><div class="lbl">自然</div><div class="val">台伯河堤、博尔盖塞公园、贾尼科洛山日落。</div></div>
+<div><div class="lbl">美食</div><div class="val">Cacio e pepe / carbonara / amatriciana；Testaccio 牛尾炖菜；Giolitti gelato。</div></div>
+<div><div class="lbl">住宿</div><div class="val">特米尼/纳沃纳（¥600–1,000）；Trastevere（氛围）；Prati（近梵蒂冈）。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.lonelyplanet.com/articles/best-neighborhoods-in-rome">Rome's Best Neighborhoods</a><span class="src">Lonely Planet</span></div>
+<div class="link-row"><a href="https://goaskalocal.com/blog/where-to-stay-in-rome">Where to Stay in Rome — Local Guide</a><span class="src">Go Ask A Local</span></div>
+<div class="link-row"><a href="https://www.ricksteves.com/europe/italy/rome">Rome Travel Guide — Rick Steves</a><span class="src">Rick Steves</span></div>
+<div class="link-row"><a href="https://community.ricksteves.com/travel-forum/italy/neighborhood-stay-food-and-museum-recommendations-in-rome-7-nights">Rome Forum — Rick Steves Community</a><span class="src">旅行论坛</span></div>
+<div class="link-row"><a href="https://embracesomeplace.com/where-to-stay-rome-italy/">Where to Stay (+ Areas to Avoid)</a><span class="src">Embrace Someplace</span></div>
+</div></div></div>
+
+<div id="guide-florence" class="card guide-card">
+<div class="hd"><span>佛罗伦萨</span><span class="pill info">Day 3</span></div>
+<div class="bd">
+<div class="summary">文艺复兴诞生地；乌菲兹、学院、圣母百花集中在 1.5km² 内。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Centro Storico；San Lorenzo（中央市场）；San Marco（学院）；Oltrarno（皮蒂宫/工匠）；Santa Croce。</div></div>
+<div><div class="lbl">历史</div><div class="val">美第奇家族 → 文艺复兴人文主义中心。</div></div>
+<div><div class="lbl">建筑</div><div class="val">布鲁内莱斯基穹顶、乔托钟楼、老桥、皮蒂宫。</div></div>
+<div><div class="lbl">艺术</div><div class="val">乌菲兹（波提切利）、学院（大卫）、巴杰罗（多纳泰罗）、圣马可湿壁画。</div></div>
+<div><div class="lbl">美食</div><div class="val">Bistecca alla fiorentina；Lampredotto；Procacci 松露三明治。</div></div>
+<div><div class="lbl">住宿</div><div class="val">大教堂-SMN 之间，¥700–1,100/晚。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.ricksteves.com/europe/italy/florence">Florence Guide — Rick Steves</a><span class="src">Rick Steves</span></div>
+<div class="link-row"><a href="https://www.ricksteves.com/europe/italy/florence-itinerary">Florence 1–4 Day Itinerary</a><span class="src">Rick Steves</span></div>
+<div class="link-row"><a href="https://travel.art/florence-art-guide/">Florence in 3 Days for Art (2026)</a><span class="src">travel.art</span></div>
+<div class="link-row"><a href="https://antipode.com/pages/florence-italy">Florence Neighbourhoods — Antipode</a><span class="src">城市指南</span></div>
+</div></div></div>
+
+<div id="guide-venice" class="card guide-card">
+<div class="hd"><span>威尼斯</span><span class="pill info">Day 4–5</span></div>
+<div class="bd">
+<div class="summary">潟湖海上共和国；Dorsoduro/San Polo 比圣马可更值得慢逛。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">San Marco（地标）；Dorsoduro（学院/Zattere）；San Polo（里亚托）；Cannaregio；Mestre（省钱）。</div></div>
+<div><div class="lbl">自然</div><div class="val">大运河；Burano 彩色岛；Murano 玻璃岛；Zattere 日落步道。</div></div>
+<div><div class="lbl">美食</div><div class="val">Cicchetti 小食吧；墨鱼汁烩饭；Baccalà mantecato。</div></div>
+<div><div class="lbl">住宿</div><div class="val">主岛 Dorsoduro ¥1,000–1,800；Mestre ¥500–800。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.lovetravelplanning.com/enjoy-a-venice-walking-route-through-the-san-polo-and-dorsoduro-neighbourhoods/">San Polo & Dorsoduro Walking Route</a><span class="src">Love Travel Planning</span></div>
+<div class="link-row"><a href="https://www.lonelyplanet.com/italy/venice">Venice — Lonely Planet</a><span class="src">Lonely Planet</span></div>
+</div></div></div>
+
+<div id="guide-swiss" class="card guide-card">
+<div class="hd"><span>卢塞恩 + 因特拉肯/少女峰</span><span class="pill green">Day 6–8</span></div>
+<div class="bd">
+<div class="summary">湖光山城 + 伯尔尼高地；Grindelwald Eiger Express 上少女峰最快（45min）。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">卢塞恩老城；Interlaken Ost；Grindelwald；Lauterbrunnen 瀑布谷；Wengen/Mürren 无车村。</div></div>
+<div><div class="lbl">自然</div><div class="val">琉森湖；皮拉图斯/瑞吉山；少女峰 Jungfraujoch；First Cliff Walk；72 瀑布谷。</div></div>
+<div><div class="lbl">美食</div><div class="val">Rösti；奶酪火锅 Fondue；Berner Platte。</div></div>
+<div><div class="lbl">住宿</div><div class="val">卢塞恩 ¥900–1,400；因特拉肯/格林德瓦 ¥900–1,500。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.tour-switzerland.ch/guides/interlaken-vs-lucerne/">Interlaken vs Lucerne 2026</a><span class="src">tour-switzerland.ch</span></div>
+<div class="link-row"><a href="https://www.pieterontour.com/switzerland/jungfrau-region-pro-guide-where-to-stay-what-to-do-how-long/">Jungfrau Region Pro Guide</a><span class="src">Pieter on Tour</span></div>
+<div class="link-row"><a href="https://www.tour-switzerland.ch/guides/lauterbrunnen-vs-grindelwald/">Lauterbrunnen vs Grindelwald</a><span class="src">tour-switzerland.ch</span></div>
+<div class="link-row"><a href="https://www.tour-switzerland.ch/guides/jungfraujoch/">Jungfraujoch Guide 2026</a><span class="src">tour-switzerland.ch</span></div>
+<div class="link-row"><a href="https://topswisshotels.com/where-to-stay-in-the-jungfrau-region">Where to Stay — Jungfrau Region</a><span class="src">住宿指南</span></div>
+</div></div></div>
+
+<div id="guide-berlin" class="card guide-card">
+<div class="hd"><span>柏林</span><span class="pill info">Day 9–10 · 冷战主线</span></div>
+<div class="bd">
+<div class="summary">社会主义/冷战最佳现场：东边画廊、斯塔西、DDR 博物馆、博物馆岛。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Mitte（勃兰登堡门/博物馆岛）；Friedrichshain（东边画廊）；Lichtenberg（斯塔西总部）。</div></div>
+<div><div class="lbl">历史</div><div class="val">普鲁士 → 纳粹 → 冷战分裂（1945–89）→ 统一后创意首都。</div></div>
+<div><div class="lbl">社会</div><div class="val">DDR 日常生活（DDR Museum）；斯塔西监控；Karl-Marx-Allee 社会主义住宅。</div></div>
+<div><div class="lbl">美食</div><div class="val">Currywurst（Konnopke's）；Döner；Club-Mate。</div></div>
+<div><div class="lbl">住宿</div><div class="val">Mitte/中央站，¥600–1,000/晚。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.visitberlin.de/en/east-side-gallery">East Side Gallery — visitBerlin</a><span class="src">官方</span></div>
+<div class="link-row"><a href="https://www.stiftung-berliner-mauer.de/en/east-side-gallery/visit/map-information">Berlin Wall Foundation</a><span class="src">柏林墙基金会</span></div>
+<div class="link-row"><a href="https://www.berlin.de/en/museums/3110603-3104050-ddr-museum.en.html">DDR Museum — Berlin.de</a><span class="src">官方</span></div>
+<div class="link-row"><a href="https://www.stasimuseum.de/en/enbesuch.htm">Stasi Museum Official</a><span class="src">纪念馆</span></div>
+<div class="link-row"><a href="https://www.travel2berlin.com/post/friedrichshain-berlin-guide">Friedrichshain Guide 2026</a><span class="src">travel2berlin</span></div>
+</div></div></div>
+
+<div id="guide-krakow" class="card guide-card">
+<div class="hd"><span>克拉科夫</span><span class="pill green">Day 11–12 · 社会主义+伤痕</span></div>
+<div class="bd">
+<div class="summary">中世纪老城 + 诺瓦胡塔社会主义新城 + 奥斯维辛三层历史。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Stare Miasto；Kazimierz 犹太区；Nowa Huta（城东社会主义城）。</div></div>
+<div><div class="lbl">社会</div><div class="val">诺瓦胡塔：斯大林下令的工人乌托邦；牛奶吧 Bar Mleczny 共产主义遗风。</div></div>
+<div><div class="lbl">美食</div><div class="val">Pierogi；Zapiekanka；Obwarzanek 圈饼。</div></div>
+<div><div class="lbl">住宿</div><div class="val">老城/卡齐米日，¥350–700/晚。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.polandtraveltours.com/en/bez-kategorii/what-to-do-and-see-in-nowa-huta-krakows-communist-district/">Nowa Huta Complete Guide</a><span class="src">Poland Travel Tours</span></div>
+<div class="link-row"><a href="https://fundacjanh.org/pl/en-socialist-realism-tour-krakow/">Socialist Realism Tour — Fundacja NH</a><span class="src">诺瓦胡塔基金会</span></div>
+<div class="link-row"><a href="https://livingformemories.com/2026/02/27/krakow-in-3-days-a-practical-itinerary-for-old-town-kazimierz-auschwitz/">Krakow 3 Days Itinerary</a><span class="src">Living for Memories</span></div>
+<div class="link-row"><a href="https://visit.auschwitz.org/">Auschwitz-Birkenau Official Tickets</a><span class="src">纪念馆官网</span></div>
+</div></div></div>
+
+<div id="guide-warsaw" class="card guide-card">
+<div class="hd"><span>华沙</span><span class="pill green">Day 13 · PRL 遗产</span></div>
+<div class="bd">
+<div class="summary">重建老城世遗 + 文化科学宫 + 起义博物馆 + Praga 右岸。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Śródmieście（文化宫）；Praga（霓虹博物馆/街头艺术）；Wola（起义博物馆）。</div></div>
+<div><div class="lbl">建筑</div><div class="val">文化科学宫（斯大林式）；Praga 19 世纪公寓（二战幸存）。</div></div>
+<div><div class="lbl">社会</div><div class="val">PRL 日常生活博物馆；华沙起义博物馆；霓虹博物馆。</div></div>
+<div><div class="lbl">美食</div><div class="val">Pączki；Żurek 酸汤；Hala Koszyki 美食大厅。</div></div>
+<div class="links-list">
+<div class="link-row"><a href="https://thingstodoinwarsaw.com/itineraries/3-days/">3 Days in Warsaw (2026)</a><span class="src">ThingsToDoInWarsaw</span></div>
+<div class="link-row"><a href="https://roammate.com/guides/warsaw/">Warsaw Guide 2026 — roammate</a><span class="src">roammate</span></div>
+<div class="link-row"><a href="https://mzprl.pl/wizyta/?lang=en">Museum of Life Under Communism</a><span class="src">PRL 博物馆</span></div>
+<div class="link-row"><a href="https://shortstayguide.com/neighborhood/praga-warsaw/">Praga Neighborhood Guide</a><span class="src">Short Stay Guide</span></div>
+<div class="link-row"><a href="https://roamandthrive.com/praga-warsaw-poland/">Praga Complete Guide</a><span class="src">Roam and Thrive</span></div>
+</div></div></div>
+
+<div id="guide-copenhagen" class="card guide-card">
+<div class="hd"><span>哥本哈根</span><span class="pill info">Day 14–15 · 终点</span></div>
+<div class="bd">
+<div class="summary">北欧设计之都；新港明信片，Christianshavn 运河更安静。</div>
+<div class="guide-grid">
+<div><div class="lbl">街区</div><div class="val">Indre By；Nyhavn；Christianshavn；Vesterbro；Nørrebro。</div></div>
+<div><div class="lbl">艺术</div><div class="val">设计博物馆；Glyptotek；路易斯安那现代艺术馆（市郊）。</div></div>
+<div><div class="lbl">社会</div><div class="val">hygge 生活哲学；自行车文化。</div></div>
+<div><div class="lbl">美食</div><div class="val">Smørrebrød 开放式三明治；新北欧料理；DØP 热狗。</div></div>
+<div><div class="lbl">住宿</div><div class="val">新港/Vesterbro，¥800–1,300/晚。</div></div>
+</div>
+<div class="links-list">
+<div class="link-row"><a href="https://www.storyhunt.io/en/articles/nyhavn">Nyhavn Guide 2026 — Storyhunt</a><span class="src">Storyhunt</span></div>
+<div class="link-row"><a href="https://www.copenhagentourism.org/copenhagen-itinerary/">Copenhagen Itinerary 1–7 Days</a><span class="src">旅游官网</span></div>
+<div class="link-row"><a href="https://www.bontraveler.com/things-to-do-in-copenhagen-denmark/">Things to Do — Bon Traveler</a><span class="src">旅行杂志风</span></div>
+<div class="link-row"><a href="https://www.storyhunt.io/en/articles/copenhagen-neighborhoods">Copenhagen Neighborhoods</a><span class="src">Storyhunt</span></div>
+</div></div></div>
+</section>
+
+<!-- 预算 -->
+<section id="budget">
+<h2>人均预算（中端 · ¥）</h2>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+  <div class="stat"><div class="v">¥6,000</div><div class="l">国际机票</div></div>
+  <div class="stat"><div class="v">¥2,000</div><div class="l">火车</div></div>
+  <div class="stat"><div class="v">¥2,200</div><div class="l">内陆直飞</div></div>
+  <div class="stat"><div class="v">¥9,800</div><div class="l">住宿 14 晚</div></div>
+  <div class="stat"><div class="v">¥5,400</div><div class="l">餐饮</div></div>
+  <div class="stat"><div class="v">¥3,800</div><div class="l">景点+少女峰</div></div>
+</div>
+<div class="stat" style="margin-top:12px"><div class="v green" style="font-size:24px">≈ ¥29,200</div><div class="l">人均合计（不含购物）</div></div>
+</section>
+
+<div class="footer">欧洲 15 天行程手册 · 价格为 2026 年 6–7 月公开行情整理 · 出票前请按当天比价确认</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.nav a');
+  var sections=document.querySelectorAll('section, .hero');
+  function onScroll(){
+    var y=window.scrollY+80;
+    sections.forEach(function(s){
+      if(s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y){
+        links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+s.id);});
+      }
+    });
+  }
+  window.addEventListener('scroll',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>
